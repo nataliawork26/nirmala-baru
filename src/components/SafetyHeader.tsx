@@ -7,8 +7,8 @@ const LOGO_SRC = '/assets/aistudio/Gemini_Generated_Image_wxzwziwxzwziwxzw_ecff5
 
 interface SafetyHeaderProps {
   lang: Language;
-  activeService: ServiceId | null;
-  onSelectService: (service: ServiceId | null) => void;
+  activeService: ServiceId | 'about' | null;
+  onSelectService: (service: ServiceId | 'about' | null) => void;
   onChangeLang: (lang: Language) => void;
   accessibilityOpen: boolean;
   onToggleAccessibility: () => void;
@@ -30,7 +30,7 @@ export function SafetyHeader({
   const [logoError, setLogoError] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const navItems: Array<{ id: ServiceId | null; label: string }> = [
+  const navItems: Array<{ id: ServiceId | 'about' | null; label: string }> = [
     { id: null, label: t.nav.home },
     { id: 'safe-space', label: t.nav.safeSpace },
     { id: 'legal-aid', label: t.nav.legalAid },
@@ -38,9 +38,10 @@ export function SafetyHeader({
     { id: 'reporting', label: t.nav.reporting },
     { id: 'safe-house', label: t.nav.safeHouse },
     { id: 'health-visum', label: t.nav.healthVisum },
+    { id: 'about', label: t.nav.about },
   ];
 
-  const handleNavClick = (serviceId: ServiceId | null) => {
+  const handleNavClick = (serviceId: ServiceId | 'about' | null) => {
     onSelectService(serviceId);
     setMobileMenuOpen(false);
   };
@@ -53,7 +54,7 @@ export function SafetyHeader({
         borderColor: 'var(--border-hairline)',
       }}
     >
-      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2.5 px-4 sm:px-6">
         {/* Zone 1: Official Nirmala logo + single-line wordmark */}
         <button
           type="button"
@@ -91,7 +92,7 @@ export function SafetyHeader({
         {/* Zone 2: Desktop single-line service navigation links */}
         <nav
           aria-label={lang === 'id' ? 'Navigasi Layanan Nirmala' : 'Nirmala Services Navigation'}
-          className="hidden xl:flex items-center gap-4 2xl:gap-5 text-xs 2xl:text-sm font-medium"
+          className="hidden xl:flex items-center gap-3 2xl:gap-4 text-xs 2xl:text-sm font-medium"
         >
           {navItems.map((item) => {
             const isActive = activeService === item.id;

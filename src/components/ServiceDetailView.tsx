@@ -117,6 +117,8 @@ export function ServiceDetailView({
 
     if (activeService === 'legal-aid') {
       base.push(
+        legalContent.legalBasesTitle,
+        ...legalContent.legalBases.map((b) => `${b.regulation} ${b.about}. ${b.summary}`),
         legalContent.rightsTitle,
         ...legalContent.rightsGroups.flatMap((g) => [g.label, ...g.items]),
         legalContent.legalStepsTitle,
@@ -403,6 +405,50 @@ export function ServiceDetailView({
           {/* 2. LEGAL AID CONTENT */}
           {activeService === 'legal-aid' && (
             <div className="mt-6 space-y-8">
+              {/* Dasar Hukum Khusus Kekerasan Seksual */}
+              <div>
+                <h3
+                  className="font-display text-xl sm:text-2xl font-semibold"
+                  style={{ color: 'var(--text-accent)' }}
+                >
+                  {legalContent.legalBasesTitle}
+                </h3>
+                <div className="mt-4 grid gap-5 lg:grid-cols-3">
+                  {legalContent.legalBases.map((basis) => (
+                    <article key={basis.id} className="nirmala-card rounded-2xl p-6">
+                      <span
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border"
+                        style={{
+                          backgroundColor: 'var(--bg-soft)',
+                          borderColor: 'var(--border-hairline)',
+                          color: 'var(--text-accent)',
+                        }}
+                      >
+                        <Scale className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <h4
+                        className="font-display mt-3.5 text-lg font-semibold leading-snug"
+                        style={{ color: 'var(--text-accent)' }}
+                      >
+                        {basis.regulation}
+                      </h4>
+                      <p
+                        className="mt-1 text-xs sm:text-sm font-semibold leading-snug"
+                        style={{ color: 'var(--text-primary)' }}
+                      >
+                        {basis.about}
+                      </p>
+                      <p
+                        className="mt-2.5 text-sm leading-relaxed"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
+                        {basis.summary}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+
               <div>
                 <h3
                   className="font-display text-xl sm:text-2xl font-semibold"

@@ -1259,6 +1259,32 @@ export const LEGAL_AND_COUNSELING_CONTENT = {
       'Memastikan hak pemulihan medis, psikologis, hingga restitusi (ganti rugi) benar-benar terpenuhi.',
       'Mencegah pelaku mengulangi perbuatannya terhadap korban lain di lingkungan kampus, kerja, maupun masyarakat.',
     ],
+    legalBasesTitle: 'Dasar Hukum Khusus Kekerasan Seksual',
+    legalBases: [
+      {
+        id: 'uu-tpks-12-2022',
+        regulation: 'Undang-Undang Nomor 12 Tahun 2022',
+        about: 'tentang Tindak Pidana Kekerasan Seksual (UU TPKS)',
+        summary:
+          'Dasar hukum utama mengenai jenis tindak pidana kekerasan seksual (fisik, nonfisik, hingga berbasis elektronik), hak korban atas penanganan, pelindungan, dan pemulihan, serta restitusi.',
+      },
+      {
+        id: 'permendikbudristek-55-2024',
+        regulation: 'Permendikbudristek Nomor 55 Tahun 2024',
+        about:
+          'tentang Pencegahan dan Penanganan Kekerasan di Lingkungan Perguruan Tinggi (PPKPT)',
+        summary:
+          'Dasar hukum pencegahan, pelaporan, dan perlindungan khusus bagi mahasiswa dan sivitas akademika di kampus.',
+      },
+      {
+        id: 'uu-lpsk-31-2014',
+        regulation: 'Undang-Undang Nomor 31 Tahun 2014',
+        about:
+          'tentang Perubahan atas Undang-Undang Nomor 13 Tahun 2006 tentang Perlindungan Saksi dan Korban',
+        summary:
+          'Dasar hukum perlindungan keamanan fisik, kerahasiaan identitas, serta bantuan medis dan psikologis bagi korban/saksi kekerasan seksual.',
+      },
+    ],
     rightsTitle: 'Hak-Hak Korban Menurut Hukum (UU TPKS No. 12 Tahun 2022)',
     rightsGroups: [
       {
@@ -1344,6 +1370,32 @@ export const LEGAL_AND_COUNSELING_CONTENT = {
       'Ensures medical recovery, psychological rehabilitation, and financial restitution rights are fulfilled.',
       'Helps prevent perpetrators from harming others on campus, at work, or in the community.',
     ],
+    legalBasesTitle: 'Specific Legal Foundations Against Sexual Violence',
+    legalBases: [
+      {
+        id: 'uu-tpks-12-2022',
+        regulation: 'Law Number 12 of 2022',
+        about: 'on Sexual Violence Crimes (UU TPKS)',
+        summary:
+          'Primary statutory framework defining types of sexual violence crimes (physical, non-physical, and electronic-based), survivor rights to handling, protection, and recovery, as well as restitution.',
+      },
+      {
+        id: 'permendikbudristek-55-2024',
+        regulation: 'Ministerial Regulation (Permendikbudristek) Number 55 of 2024',
+        about:
+          'on Prevention and Handling of Violence in Higher Education Environments (PPKPT)',
+        summary:
+          'Legal basis for prevention, confidential reporting, and special safeguards for university students and academic communities on campus.',
+      },
+      {
+        id: 'uu-lpsk-31-2014',
+        regulation: 'Law Number 31 of 2014',
+        about:
+          'amending Law Number 13 of 2006 on Witness and Victim Protection',
+        summary:
+          'Legal basis for physical security protection, identity confidentiality, and medical and psychological assistance for sexual violence survivors and witnesses.',
+      },
+    ],
     rightsTitle: 'Survivor Rights Under Indonesian Law (UU TPKS No. 12 of 2022)',
     rightsGroups: [
       {
@@ -1417,6 +1469,93 @@ export const LEGAL_AND_COUNSELING_CONTENT = {
       'A safe space—whether a privacy-preserving, zero-tracking digital sanctuary or a protected physical safe house—gives survivors refuge from pressure and threats, creating breathing room before deciding any next steps.',
     filterCounselingCta: 'Find Counseling Services',
     filterShelterCta: 'Find Safe Houses',
+  },
+} as const;
+
+export const ABOUT_CONTENT = {
+  id: {
+    title: 'Tentang Kami',
+    subtitle: 'Profil proyek Nirmala, identitas tim penyusun, serta teknologi AI yang digunakan',
+    backBtn: 'Kembali ke Beranda',
+    readAboutBtn: 'Bacakan Halaman Tentang Kami',
+    profileTitle: 'Profil Singkat Nirmala',
+    profileParagraphs: [
+      'Nirmala hadir sebagai ruang informasi dan perlindungan digital untuk menjawab permasalahan hukum kekerasan seksual—baik kekerasan seksual fisik, nonfisik, maupun kekerasan seksual berbasis elektronik (KSBE/KBGO)—yang masih sering membuat penyintas ragu melapor akibat rasa takut, intimidasi, stigma, atau kurangnya pemahaman atas hak hukumnya.',
+      'Platform ini ditujukan bagi masyarakat umum, khususnya mahasiswa dan kelompok rentan, agar dapat mengakses panduan keamanan diri, dasar hukum UU TPKS dan PPKPT kampus, dukungan konseling, layanan kesehatan/visum, serta rujukan langsung ke lembaga resmi tanpa pelacakan atau penyimpanan data.',
+    ],
+    identityLabel: 'Identitas Kelompok',
+    teamNameLabel: 'Nama Kelompok',
+    teamName: 'Kelompok Nirmala',
+    membersTitle: 'Daftar Anggota Kelompok',
+    members: [
+      { num: '01', name: 'Jessika Novita', npm: '250515786' },
+      { num: '02', name: 'Maria Oktaviani Bethinia Dika', npm: '250515813' },
+      { num: '03', name: 'Amelia Putri Nurjenna', npm: '250515814' },
+      { num: '04', name: 'Natalia Emmanuela Yanida', npm: '250515822' },
+    ],
+    toolsTitle: 'Alat Kecerdasan Buatan (AI) & Teknologi yang Digunakan',
+    tools: [
+      {
+        id: 'gemini',
+        name: 'Gemini (AI Assistant)',
+        role: 'Perancangan Konsep, Materi Hukum, & Aset Visual',
+        desc: 'Digunakan untuk merancang konsep aplikasi, menyusun struktur materi dan dasar hukum kekerasan seksual, membuat logo/aset visual Nirmala, serta menyusun prompt pengembangan.',
+      },
+      {
+        id: 'ai-studio',
+        name: 'Google AI Studio (Build Mode)',
+        role: 'Pengembangan Antarmuka Interaktif Berbasis AI',
+        desc: 'Digunakan untuk membangun dan menghasilkan kode antarmuka website Nirmala secara interaktif berbasis AI.',
+      },
+      {
+        id: 'github-vercel',
+        name: 'GitHub & Vercel (Platform Pengembangan & Hosting)',
+        role: 'Repositori Kode Sumber & Publikasi Daring',
+        desc: 'Digunakan untuk menyimpan repositori kode sumber (GitHub) dan mempublikasikan website Nirmala agar dapat diakses secara online oleh publik (Vercel).',
+      },
+    ],
+  },
+  en: {
+    title: 'About Us',
+    subtitle: 'Nirmala project profile, team identity, and AI & web technologies used',
+    backBtn: 'Back to Home',
+    readAboutBtn: 'Read About Us Aloud',
+    profileTitle: 'Brief Profile of Nirmala',
+    profileParagraphs: [
+      'Nirmala serves as a digital information and protection sanctuary addressing legal challenges surrounding sexual violence—including physical, non-physical, and electronic-based sexual violence (KSBE/OGBV)—where survivors frequently hesitate to report due to fear, intimidation, stigma, or limited awareness of their legal rights.',
+      'Designed for the general public, especially university students and vulnerable groups, Nirmala provides immediate access to personal safety guidance, UU TPKS and campus PPKPT legal foundations, counseling resources, medical/visum steps, and direct referrals to official authorities without any tracking or data storage.',
+    ],
+    identityLabel: 'Team Identity',
+    teamNameLabel: 'Group Name',
+    teamName: 'Kelompok Nirmala',
+    membersTitle: 'Team Members',
+    members: [
+      { num: '01', name: 'Jessika Novita', npm: '250515786' },
+      { num: '02', name: 'Maria Oktaviani Bethinia Dika', npm: '250515813' },
+      { num: '03', name: 'Amelia Putri Nurjenna', npm: '250515814' },
+      { num: '04', name: 'Natalia Emmanuela Yanida', npm: '250515822' },
+    ],
+    toolsTitle: 'Artificial Intelligence (AI) Tools & Technologies Used',
+    tools: [
+      {
+        id: 'gemini',
+        name: 'Gemini (AI Assistant)',
+        role: 'Concept Design, Legal Content Structure, & Visual Assets',
+        desc: 'Used to design the application concept, structure sexual violence educational materials and legal foundations, generate the Nirmala logo/visual assets, and craft development prompts.',
+      },
+      {
+        id: 'ai-studio',
+        name: 'Google AI Studio (Build Mode)',
+        role: 'AI-Assisted Interactive UI Engineering',
+        desc: 'Used to build and generate the interactive frontend codebase for the Nirmala website using AI-assisted development.',
+      },
+      {
+        id: 'github-vercel',
+        name: 'GitHub & Vercel (Development & Hosting Platforms)',
+        role: 'Source Code Repository & Public Web Hosting',
+        desc: 'Used to store and version the source code repository (GitHub) and deploy the Nirmala website so it can be accessed publicly online (Vercel).',
+      },
+    ],
   },
 } as const;
 
@@ -2017,6 +2156,7 @@ export const UI_COPY = {
       reporting: 'Pelaporan',
       safeHouse: 'Rumah Aman',
       healthVisum: 'Kesehatan & Visum',
+      about: 'Tentang Kami',
       menuBtn: 'Menu Layanan',
     },
     privacyNotice: 'Kerahasiaan terjamin: kami tidak menyimpan data Anda.',
@@ -2310,6 +2450,7 @@ export const UI_COPY = {
       reporting: 'Reporting',
       safeHouse: 'Safe House',
       healthVisum: 'Health & Visum',
+      about: 'About Us',
       menuBtn: 'Services Menu',
     },
     privacyNotice: 'Privacy guaranteed: we do not store your data.',

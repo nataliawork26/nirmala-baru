@@ -5,6 +5,7 @@
 
 import { MotionConfig } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { AboutUsView } from './components/AboutUsView';
 import type { AccessibilitySettings } from './components/AccessibilityPanel';
 import { AccessibilityPanel } from './components/AccessibilityPanel';
 import { ArticleModal } from './components/ArticleModal';
@@ -26,7 +27,7 @@ import type {
   Organization,
   ServiceId,
 } from './data/content';
-import { SERVICE_DETAILS, UI_COPY } from './data/content';
+import { ABOUT_CONTENT, SERVICE_DETAILS, UI_COPY } from './data/content';
 import { useSpeechReader } from './hooks/useSpeechReader';
 
 export default function App() {
@@ -41,7 +42,7 @@ export default function App() {
     reduceMotion: false,
   });
 
-  const [activeService, setActiveService] = useState<ServiceId | null>(null);
+  const [activeService, setActiveService] = useState<ServiceId | 'about' | null>(null);
   const [activeArticle, setActiveArticle] = useState<EducationArticle | null>(null);
   const [activeChatOrg, setActiveChatOrg] = useState<Organization | null>(null);
   const [reportForm, setReportForm] = useState<ChronologyFormState>(
@@ -125,7 +126,7 @@ export default function App() {
   }, [speech, t]);
 
   const handleSelectService = useCallback(
-    (service: ServiceId | null) => {
+    (service: ServiceId | 'about' | null) => {
       speech.stop();
       setActiveService(service);
       window.scrollTo({
@@ -182,7 +183,11 @@ export default function App() {
   }, []);
 
   const handleReadPage = useCallback(() => {
-    if (activeService) {
+    if (activeService === 'about') {
+      const a = ABOUT_CONTENT[lang];
+      const text = `${a.title}. ${a.subtitle}. ${a.profileTitle}: ${a.profileParagraphs.join(' ')}`;
+      speech.speak(text, a.title);
+    } else if (activeService) {
       const d = SERVICE_DETAILS[lang][activeService];
       const text = `${d.title}. ${d.subtitle}. ${d.partATitle}: ${d.partADesc}`;
       speech.speak(text, d.title);
@@ -239,6 +244,12 @@ export default function App() {
               onSelectService={(service) => handleSelectService(service)}
               onSpeakText={speech.speak}
             />
+          ) : activeService === 'about' ? (
+            <AboutUsView
+              lang={lang}
+              onBackHome={() => handleSelectService(null)}
+              onSpeakText={speech.speak}
+            />
           ) : (
             <ServiceDetailView
               activeService={activeService}
@@ -262,7 +273,7 @@ export default function App() {
             borderColor: 'var(--border-hairline)',
           }}
         >
-          <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 sm:px-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 sm:px-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p
                 className="font-display text-xl font-semibold italic"
@@ -274,9 +285,21 @@ export default function App() {
                 {t.footer.statement}
               </p>
             </div>
-            <p className="text-xs font-medium" style={{ color: 'var(--text-accent)' }}>
-              {t.footer.shortcutHint}
-            </p>
+            <div className="flex flex-col items-start gap-2.5 sm:items-end pb-1">
+              <button
+                type="button"
+                onClick={() => handleSelectService('about')}
+                aria-current={activeService === 'about' ? 'page' : undefined}
+                className={`inline-flex min-h-[42px] items-center rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer ${
+                  activeService === 'about' ? 'btn-3d-primary' : 'btn-3d-soft'
+                }`}
+              >
+                {t.nav.about}
+              </button>
+              <p className="text-xs font-medium sm:text-right" style={{ color: 'var(--text-accent)' }}>
+                {t.footer.shortcutHint}
+              </p>
+            </div>
           </div>
         </footer>
 
